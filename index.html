@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>REDORA — Windows Productivity &amp; Complete Islamic Desktop</title>
+    <meta
+      name="description"
+      content="REDORA Windows desktop companion featuring Dynamic Island, full Arabic RTL & English LTR support, 114-Surah Quran & Reciters Library, Adhkar, Duas, Prayer Times, Analytics, and Supabase sync."
+    />
+    <meta name="theme-color" content="#09090b" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="REDORA" />
+    <link rel="manifest" href="/REDORA-NEW/manifest.json" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/REDORA-NEW/icon-192.png" />
+    <link rel="apple-touch-icon" href="/REDORA-NEW/icon-192.png" />
+    <meta property="og:title" content="REDORA — Windows Productivity & Islamic Desktop" />
+    <meta
+      property="og:description"
+      content="Full Arabic RTL & English LTR desktop experience with Dynamic Island, Quran Center, Reciters Library, Adhkar, Duas, Prayer Times, and Supabase sync."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="/REDORA-NEW/assets/index-CJmRTLAm.js"></script>
+    <link rel="stylesheet" crossorigin href="/REDORA-NEW/assets/index-CuqB0Hma.css">
+  </head>
+  <body class="antialiased selection:bg-emerald-500/25 selection:text-emerald-900 dark:selection:text-emerald-100">
+    <div id="root"></div>
+    <script>
+      (function () {
+        var isTauri = '__TAURI_INTERNALS__' in window || '__TAURI__' in window;
+        var isLocalhost =
+          location.hostname === 'localhost' ||
+          location.hostname === '127.0.0.1';
+        if (
+          'serviceWorker' in navigator &&
+          !isTauri &&
+          (location.protocol === 'https:' || isLocalhost)
+        ) {
+          window.addEventListener('load', function () {
+            navigator.serviceWorker
+              .register('/REDORA-NEW/service-worker.js', { scope: '/REDORA-NEW/' })
+              .catch(function (err) {
+                console.warn('REDORA SW registration failed:', err);
+              });
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
