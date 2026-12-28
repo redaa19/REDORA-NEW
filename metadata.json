@@ -1,0 +1,6 @@
+{
+  "name": "REDORA",
+  "description": "macOS-inspired personal productivity desktop, Dynamic Island, daily tracking, analytics, and Islamic companion powered by Supabase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

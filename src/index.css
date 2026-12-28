@@ -1,0 +1,351 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+    --font-sans: 'DM Sans', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+    --font-arabic-ui: 'IBM Plex Sans Arabic', 'Cairo', 'Tajawal', 'Noto Sans Arabic', sans-serif;
+    --font-quran: 'Amiri', 'Traditional Arabic', serif;
+    --font-ruqaa: 'Aref Ruqaa', 'Amiri', serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --accent-primary: #047857;
+    --accent-secondary: #b48a3e;
+    --accent-soft: rgba(4, 120, 87, 0.14);
+
+    --glass-bg: rgba(255, 255, 255, 0.76);
+    --glass-bg-elevated: rgba(255, 255, 255, 0.90);
+    --glass-border: rgba(15, 23, 20, 0.09);
+    --glass-highlight: rgba(255, 255, 255, 0.85);
+    --canvas-bg: #eef2ef;
+    --canvas-text: #0f1714;
+    --canvas-muted: #4b5c55;
+    --island-bg: rgba(10, 14, 13, 0.92);
+    --surface-opacity: 1;
+  }
+
+  .dark {
+    --accent-primary: #10b981;
+    --accent-secondary: #d4af63;
+    --accent-soft: rgba(16, 185, 129, 0.16);
+
+    --glass-bg: rgba(11, 18, 16, 0.72);
+    --glass-bg-elevated: rgba(14, 22, 19, 0.88);
+    --glass-border: rgba(255, 255, 255, 0.11);
+    --glass-highlight: rgba(255, 255, 255, 0.13);
+    --canvas-bg: #070c0a;
+    --canvas-text: #f1f5f3;
+    --canvas-muted: #9eb0a9;
+    --island-bg: rgba(9, 13, 12, 0.94);
+  }
+
+  /* 10 REDORA Theme Tokens */
+  [data-theme='obsidian'] {
+    --accent-primary: #10b981;
+    --accent-secondary: #d4af63;
+    --canvas-bg: #080b0a;
+  }
+  [data-theme='liquid-glass'] {
+    --accent-primary: #0ea5e9;
+    --accent-secondary: #d4af63;
+    --glass-bg: rgba(255, 255, 255, 0.56);
+    --glass-border: rgba(255, 255, 255, 0.32);
+  }
+  .dark[data-theme='liquid-glass'] {
+    --glass-bg: rgba(14, 22, 26, 0.52);
+    --glass-border: rgba(255, 255, 255, 0.16);
+  }
+  [data-theme='pure-black'] {
+    --accent-primary: #10b981;
+    --accent-secondary: #e2c074;
+    --canvas-bg: #000000;
+    --glass-bg: rgba(8, 8, 8, 0.90);
+    --glass-bg-elevated: rgba(12, 12, 12, 0.95);
+    --glass-border: rgba(255, 255, 255, 0.09);
+  }
+  [data-theme='emerald'] {
+    --accent-primary: #059669;
+    --accent-secondary: #d4af63;
+    --canvas-bg: #041510;
+  }
+  .dark[data-theme='emerald'] {
+    --glass-bg: rgba(5, 30, 22, 0.76);
+    --glass-bg-elevated: rgba(6, 38, 28, 0.9);
+  }
+  [data-theme='royal-gold'] {
+    --accent-primary: #c59b4b;
+    --accent-secondary: #10b981;
+    --canvas-bg: #120e07;
+  }
+  .dark[data-theme='royal-gold'] {
+    --glass-bg: rgba(22, 18, 10, 0.78);
+    --glass-border: rgba(212, 175, 99, 0.22);
+  }
+  [data-theme='midnight-blue'] {
+    --accent-primary: #3b82f6;
+    --accent-secondary: #d4af63;
+    --canvas-bg: #070d1b;
+  }
+  .dark[data-theme='midnight-blue'] {
+    --glass-bg: rgba(10, 18, 36, 0.76);
+    --glass-border: rgba(147, 197, 253, 0.16);
+  }
+  [data-theme='sakura'] {
+    --accent-primary: #db2777;
+    --accent-secondary: #d4af63;
+    --canvas-bg: #fdf2f6;
+  }
+  .dark[data-theme='sakura'] {
+    --accent-primary: #f472b6;
+    --canvas-bg: #190d14;
+    --glass-bg: rgba(34, 16, 26, 0.78);
+  }
+  [data-theme='pixel-green'] {
+    --accent-primary: #22c55e;
+    --accent-secondary: #eab308;
+    --canvas-bg: #051109;
+  }
+  .dark[data-theme='pixel-green'] {
+    --glass-bg: rgba(8, 24, 12, 0.80);
+    --glass-border: rgba(34, 197, 94, 0.22);
+  }
+  [data-theme='classic-windows'] {
+    --accent-primary: #0067c0;
+    --accent-secondary: #b48a3e;
+  }
+  .dark[data-theme='classic-windows'] {
+    --accent-primary: #4cc2ff;
+    --canvas-bg: #181a1f;
+    --glass-bg: rgba(32, 34, 40, 0.82);
+  }
+  [data-theme='islamic-heritage'] {
+    --accent-primary: #0f766e;
+    --accent-secondary: #c59b4b;
+    --canvas-bg: #f6f1e7;
+  }
+  .dark[data-theme='islamic-heritage'] {
+    --accent-primary: #14b8a6;
+    --accent-secondary: #e2be71;
+    --canvas-bg: #0c1412;
+    --glass-bg: rgba(14, 26, 22, 0.78);
+    --glass-border: rgba(226, 190, 113, 0.18);
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    font-family: var(--font-sans);
+    color: var(--canvas-text);
+    background-color: var(--canvas-bg);
+    overflow-x: hidden;
+  }
+
+  html[lang='ar'] body,
+  html[lang='ar'] #root {
+    font-family: var(--font-arabic-ui);
+  }
+
+  html[lang='ar'] h1,
+  html[lang='ar'] h2,
+  html[lang='ar'] h3 {
+    font-family: var(--font-arabic-ui);
+    letter-spacing: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-arabic {
+    font-family: var(--font-quran);
+    line-height: 2.1;
+  }
+
+  .font-ruqaa {
+    font-family: var(--font-ruqaa);
+  }
+
+  .font-mono-nums {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(26px) saturate(160%);
+  -webkit-backdrop-filter: blur(26px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-highlight),
+    0 12px 32px -14px rgba(0, 0, 0, 0.22);
+}
+
+.glass-elevated {
+  background: var(--glass-bg-elevated);
+  backdrop-filter: blur(36px) saturate(180%);
+  -webkit-backdrop-filter: blur(36px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-highlight),
+    0 24px 60px -20px rgba(0, 0, 0, 0.42);
+}
+
+.glass-island {
+  background: var(--island-bg);
+  backdrop-filter: blur(32px) saturate(180%);
+  -webkit-backdrop-filter: blur(32px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+    0 14px 40px -10px rgba(0, 0, 0, 0.5);
+}
+
+/* Mushaf authentic quiet folio styling */
+.mushaf-folio {
+  border: 1px solid rgba(180, 138, 62, 0.38);
+  box-shadow:
+    inset 0 0 0 6px rgba(180, 138, 62, 0.08),
+    inset 0 0 0 7px rgba(180, 138, 62, 0.22);
+}
+
+.accent-btn {
+  background-color: var(--accent-primary);
+  color: #ffffff;
+}
+.accent-btn:hover {
+  filter: brightness(1.08);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth audio waveform animation */
+@keyframes wavePulse {
+  0%, 100% { transform: scaleY(0.28); }
+  50% { transform: scaleY(1); }
+}
+
+.wave-bar {
+  transform-origin: bottom;
+  animation: wavePulse 0.95s ease-in-out infinite;
+}
+
+/* Unified REDORA 3D Spatial Design System (GPU compositor-only) */
+.spatial-stage {
+  perspective: 1400px;
+  perspective-origin: 50% 28%;
+}
+
+.spatial-card {
+  --rx: 0deg;
+  --ry: 0deg;
+  --gx: 50%;
+  --gy: 50%;
+  --glare-opacity: 0;
+  transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(0);
+  transform-style: preserve-3d;
+  transition:
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.spatial-card:hover {
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
+    0 24px 52px -18px rgba(0, 0, 0, 0.38);
+}
+
+.spatial-glare {
+  opacity: var(--glare-opacity);
+  transition: opacity 260ms ease;
+  background: radial-gradient(
+    420px circle at var(--gx) var(--gy),
+    rgba(255, 255, 255, 0.14),
+    rgba(212, 175, 99, 0.05) 38%,
+    transparent 68%
+  );
+  z-index: 2;
+}
+
+.dark .spatial-glare {
+  background: radial-gradient(
+    420px circle at var(--gx) var(--gy),
+    rgba(255, 255, 255, 0.11),
+    rgba(16, 185, 129, 0.06) 40%,
+    transparent 70%
+  );
+}
+
+/* Dynamic Island physical depth glow */
+.glass-island-depth {
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.45),
+    0 18px 46px -12px rgba(0, 0, 0, 0.62),
+    0 0 0 1px rgba(212, 175, 99, 0.08);
+}
+
+.glass-island-depth:hover {
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.45),
+    0 22px 54px -10px rgba(0, 0, 0, 0.68),
+    0 0 28px -8px rgba(16, 185, 129, 0.28);
+}
+
+/* 3D Mushaf Cover Accent */
+.mushaf-cover-3d {
+  transform: perspective(900px) rotateY(-12deg) rotateX(2deg);
+  box-shadow:
+    -8px 10px 24px rgba(0, 0, 0, 0.42),
+    inset 0 0 0 1px rgba(212, 175, 99, 0.42),
+    inset -3px 0 0 rgba(255, 255, 255, 0.12);
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mushaf-cover-3d:hover {
+  transform: perspective(900px) rotateY(-3deg) rotateX(0deg) translateZ(6px);
+}
+
+.redora-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.redora-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.redora-scroll::-webkit-scrollbar-thumb {
+  background: rgba(120, 140, 132, 0.28);
+  border-radius: 9999px;
+}
+.redora-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 140, 132, 0.48);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spatial-card,
+  .mushaf-cover-3d {
+    transform: none !important;
+  }
+  .spatial-glare {
+    display: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
